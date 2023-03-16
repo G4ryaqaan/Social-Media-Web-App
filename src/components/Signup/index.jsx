@@ -39,19 +39,10 @@ const Signup = () => {
         <div className={styles.signup_container}>
             <div className={styles.signup_form_container}>
                 
-                <div className={styles.left}>
-                    <h1> Welcome back </h1>
-                    <Link to='/login'>
-                        <button type='button' className={styles.white_btn}>
-                            Sign in
-                        </button>
-                    </Link>
-                </div>
-                
                 <div className={styles.right}>
                     <form className={styles.form_container} onSubmit={handleSubmit}>
                         <h1> Create Account </h1>
-                        
+                
                         <input
                             type = 'text'
                             placeholder = 'First Name'
@@ -97,6 +88,14 @@ const Signup = () => {
                         <button type='submit' className={styles.green_btn}>
                             Sign Up
                         </button>
+
+                        <small className={styles.login}> Already have an account? 
+                            <Link to='/login'>
+                                <a type='button' className={styles.login_a}>
+                                Sign in
+                                </a>
+                            </Link>
+                        </small>
                     </form>
                 </div>
 
