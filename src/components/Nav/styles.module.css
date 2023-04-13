@@ -17,6 +17,8 @@ body{
 	clear: both;
     position: fixed;
     bottom: 0px;
+
+	z-index: 999;
 }
 
 .navbar h1 {

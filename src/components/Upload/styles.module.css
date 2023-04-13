@@ -1,0 +1,103 @@
+.upload_container{
+	display: flex;
+	position: relative;
+	width: 100%;
+	height: 100vh;
+
+	justify-content: center;
+	align-items: center;
+
+	margin-top: -50px;
+}
+
+
+.uploadImg {
+	width: 550px;
+	height: 50px;
+
+	background-color: #f2f2f2;
+	border: 1px solid #ccc;
+	color: #333;
+
+	margin-top: 30px;
+	margin-bottom: 30px;
+	border-radius: 5px;
+	font-size: 16px;
+	cursor: pointer;
+
+	text-align: center;
+}
+
+
+
+.upload_description{
+	width: 550px;
+	height: 200px;
+
+	margin: auto;
+	border-color: rgba(51, 51, 51, 0.169);
+	background: rgba(255, 255, 255, 0.241);
+	resize: none;
+}
+
+
+.accessibility_container{
+	width: 550px;
+	height: auto;
+
+	margin: auto;
+	margin-top: 40px;
+
+
+}
+
+.upload_accessibility{
+	width: 100px;
+	height: 45px;
+
+	cursor: pointer;
+}
+
+.upload_submit{
+	width: calc(100% - 125px);
+	height: 45px;
+
+	margin-left: 25px;
+
+	cursor: pointer;
+	border-radius: 10px;
+	border-style: solid;
+	border-color: rgba(255, 255, 255, 0.788);
+
+
+	background: #aac4ff;
+}
+
+
+@media only screen and (min-width: 768px) {
+	.upload_container{
+		width: calc(100% - 150px);
+		margin-left: 125px;
+	}
+
+	.upload_description{
+		width: calc(1);
+	}
+}
+
+
+
+
+
+
+/*************************/
+
+input[type="file"] {
+	display: none;
+}
+
+.labelForInput{
+	width: 100px;
+	height: 50px;
+	background: lightgray;
+}

@@ -8,7 +8,7 @@ const Signup = () => {
         firstname: '',
         lastname: '',
         email: '',
-        password: '',
+        password: '',/////////////////////
     })
 
     const [error, setError] = useState('')
@@ -62,6 +62,26 @@ const Signup = () => {
                             required
                             className={styles.input}
                             />
+                        
+                        <input
+                            type = 'date'
+                            placeholder = 'DOB'
+                            name = 'dob'
+                            onChange={handleChange}
+                            value = {data.dob}
+                            required
+                            className={styles.input}
+                            />
+                        
+                        <input
+                            type = 'text'
+                            placeholder = 'Username'
+                            name = 'username'
+                            onChange={handleChange}
+                            value = {data.username}
+                            required
+                            className={styles.input}
+                            />
 
                         <input
                             type = 'email'
@@ -69,6 +89,26 @@ const Signup = () => {
                             name = 'email'
                             onChange={handleChange}
                             value = {data.email}
+                            required
+                            className={styles.input}
+                            />
+                        
+                        <input
+                            type = 'text'
+                            placeholder = 'Bio'
+                            name = 'bio'
+                            onChange={handleChange}
+                            value = {data.bio}
+                            required
+                            className={styles.input}
+                            />
+                            
+                            <input
+                            type = 'text'
+                            placeholder = 'Bio'
+                            name = 'bio'
+                            onChange={handleChange}
+                            value = {data.bio}
                             required
                             className={styles.input}
                             />

@@ -1,5 +1,6 @@
 import Nav from '../Nav/Nav';
 import Profile from '../Profile/Profile';
+import Home from '../Home/Home';
 
 import React, { useEffect, useState } from "react";
 import { Link } from 'react-router-dom';
@@ -23,7 +24,7 @@ const Main = () => {
     return (
     <div>
         <Nav/>
-        <Profile/>    
+        <Home/>    
     </div>
     );
 }

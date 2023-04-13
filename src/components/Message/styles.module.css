@@ -1,0 +1,8 @@
+.message_container{
+	position: relative;
+	width: 95%;
+
+	/*background: gray;*/
+
+	margin: auto;
+}

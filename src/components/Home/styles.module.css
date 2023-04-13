@@ -1,0 +1,177 @@
+.home_container{
+	position: relative;
+	width: 95%;
+
+	margin: auto;
+}
+
+
+.home_header{
+	display: flex;
+	width: 550px;
+
+	align-items: center;
+
+	margin: auto;
+	font-size: 20px;
+}
+
+.home_notifications{
+	position: relative;
+	width: 50px;
+	height: 50px;
+
+	left: 385px;
+	border-radius: 100%;
+
+	background: rgba(0, 0, 0, 0.3);
+}
+
+.home_createPost{
+	display: flex;
+	width: 550px;
+	height: 60px;
+
+	align-items: center;
+	border-radius: 10px;
+	
+	margin: auto;
+	margin-top: 25px;
+
+	text-decoration: none;
+	color: #030303;
+
+	background: #ddd;
+}
+
+.home_uploadSVG{
+	width: 40px;
+	height: 40px;
+
+	float: left;
+	margin-left: 20px;
+	margin-right: 20px;
+	border-radius: 100%;
+
+	background: #1313138f;
+}
+
+.home_post_container{
+	width: 550px;
+	height: auto;
+
+	margin: auto;
+}
+
+.home_post_profile{
+	display: flex;
+	width: 100%;
+	height: 75px;
+
+	align-items: center;
+	margin-top: 35px;
+	margin-bottom: 10px;
+}
+
+.home_profileImg{
+	width: 50px;
+	height: 50px;
+
+	margin-left: 15px;
+	border-radius: 100%;
+
+	background: #00000057;
+}
+
+.home_post_creator{
+	margin-left: 20px;
+}
+
+.home_post_creator p{
+	margin-top: -15px;
+}
+
+.home_post_Timestamp{
+	width: 100px;
+	text-align: end;
+
+	margin-left: 225px;
+}
+
+
+
+.profile_posts{
+	width: 550px;
+	height: auto;
+
+	border-bottom: solid;
+	border-color: #ddd;
+
+	margin: auto;
+	margin-bottom: 50px;
+}
+
+.post_img{
+	width: 100%;
+	height: 400px;
+
+	border-radius: 25px;
+	margin-bottom: 30px;
+
+	background: lightgray;
+}
+
+.post_text{
+	width: 500px;
+	margin: auto;
+
+	margin-bottom: 30px;
+}
+
+
+.post_data{
+	width: 100%;
+	height: 50px;
+
+	margin-bottom: 50px;
+}
+
+.post_likes{
+	position: relative;
+	width: 100px;
+	height: 100%;
+
+	left: 25px;
+	float: left;
+	text-align: center;
+}
+
+.heart{
+	width: 50px;
+	height: 50px;
+
+	border-radius: 100%;
+	margin-right: 20px;
+	float: left;
+
+	background: darkgray;
+}
+
+.post_more{
+	position: relative;
+	width: 50px;
+	height: 50px;
+
+	left: 475px;
+	border-radius: 100%;
+
+	background: rgba(0, 0, 0, 0.2);
+}
+
+
+@media only screen and (min-width: 768px) {
+	.home_container{
+		width: calc(100% - 150px);
+		margin-left: 125px;
+	}
+}
