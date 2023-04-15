@@ -1,8 +1,187 @@
-.message_container{
+.container{
 	position: relative;
-	width: 95%;
-
-	/*background: gray;*/
+	width: 90%;
+	height: 100vh;	
 
 	margin: auto;
 }
+
+.messageProfile_container{
+	display: flex;
+	position: relative;
+	align-items: center;
+	justify-content: end;
+
+	margin-top: 30px;
+	margin-bottom: 50px;
+	font-size: 13px;
+}
+
+.status{
+	width: 10px;
+	height: 10px;
+
+	margin-right: 10px;
+	margin-left: 10px;
+	border-radius: 100%;
+
+	background: lightgreen;
+}
+
+.messageProfile{
+	height: 50px;
+	width: 50px;
+
+	border-radius: 100%;
+
+	background: lightgray;
+}
+
+
+
+
+.message_container{
+	display: flex;
+	width: 100%;
+	height: 60px;
+
+	align-items: center;
+	border-bottom-style: solid;
+	border-color: lightgray;
+	
+	padding-top: 10px;
+	padding-bottom: 10px;
+}
+
+.message{	
+	width: 100%;
+}
+
+
+.recieverProfile{
+	width: 40px;
+	height: 40px;
+
+	float: left;
+	border-radius: 100%;
+	margin-right: 20px;
+
+	background: lightgray;
+}
+
+
+
+
+.recieverData{
+	width: max-content;
+	float: left;
+	font-size: 14px;
+}
+
+.recieverData p{
+	margin-top: 5px;
+	margin-bottom: 0px;
+}
+
+.message_Timestamp{
+	float: right;
+	margin-top: 2%;
+}
+
+
+
+
+.messageInput_fluid_container {
+	position: absolute;
+	width: 95%;
+	height: 100vh;
+
+	top: 0;
+
+	background: lightgray
+}
+
+.messageInput_container{
+	width: 90%;
+	height: 100%;
+}
+
+.messageReciever{
+	display: flex;
+	align-items: center;
+	width: max-content;
+	max-width: 300px;
+
+	margin-left: 10px;
+	margin-top: 10px;
+}
+
+.messageRecieverProfile{
+	min-width: 30px;
+	min-height: 30px;
+
+	float: left;
+	border-radius: 100%;
+
+	background: lightgray;
+}
+
+.messageRecieverData{
+
+	margin-left: 10px;
+	border-radius: 10px;
+	border-style: solid;
+	padding: 5px 10px;
+	border-color: #eaeaea;
+	background: #efefef;
+}
+
+
+.messageSender{
+	display: flex;
+	align-items: center;
+	width: max-content;
+	max-width: 300px;
+
+	margin-top: 15px;
+	margin-bottom: 15px;
+	margin-right: 10px;
+
+	float: right;
+}
+
+.messageSenderData{
+	margin-left: 10px;
+	border-radius: 10px;
+	border-style: solid;
+	padding: 5px 10px;
+	border-color: cornflowerblue;
+	background: cornflowerblue;
+	color: #efefef;
+}
+
+
+@media only screen and (min-width: 768px) {
+	.container{
+		width: calc(300px);
+		margin-left: 125px;
+		border-right-style: solid;
+		border-color: lightgray;
+
+		margin-top: -30px;
+		padding-top: 30px;
+		padding-right: 20px;
+	}
+
+	.messageInput_fluid_container{
+		width: calc(100% - (445px)); /*	100% - The contianer width + container margin-left*/ 
+		margin-left: 445px;
+		background: transparent;
+
+	}
+
+	.messageInput_container{
+		width: 100%;
+	}
+}
+  
