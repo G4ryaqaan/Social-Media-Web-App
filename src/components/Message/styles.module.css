@@ -102,8 +102,10 @@
 }
 
 .messageInput_container{
-	width: 90%;
+	width: 95%;
 	height: 100%;
+
+	margin: auto;
 }
 
 .messageReciever{
@@ -146,8 +148,6 @@
 	margin-top: 15px;
 	margin-bottom: 15px;
 	margin-right: 10px;
-
-	float: right;
 }
 
 .messageSenderData{
@@ -160,6 +160,55 @@
 	color: #efefef;
 }
 
+.messageInput{
+	position: absolute;
+	bottom: 130px;
+	width: 90%;
+	height: fit-content;
+
+	margin: 0% 5%;
+	bottom: 30px;
+
+	background: lightblue;
+}
+
+.messageInput textarea{
+	width: calc(100% - 70px);
+	height: 30px;
+
+	float: left;
+	resize: none;
+	
+	margin-right: 10px;
+}
+
+.messageInput button{
+	width: 50px;
+	height: 35px;
+	float: right;
+
+
+	background: lightpink;
+}
+
+
+
+.messageInput_close{
+
+	width: 100%;
+	height: 60px;
+
+	background: lightblue;
+}
+
+.messageInput_close button{
+	position: absolute;
+	width: 40px;
+	height: 40px;
+
+	right: 15px;
+	top: 10px;
+}
 
 @media only screen and (min-width: 768px) {
 	.container{
@@ -182,6 +231,10 @@
 
 	.messageInput_container{
 		width: 100%;
+	}
+
+	.messageInput{
+		bottom: 30px;
 	}
 }
   

@@ -60,7 +60,7 @@ function Search() {
           const res = await axios.get('http://localhost:8080/api/user/se?q='+query) 
           setUserData(res.data);
         };
-        if (query.length === 0 || query.length > 1) fetchData();
+        if (query.length === 0 || query.length > 2) fetchData();
       }, [query]);
 
     return (
