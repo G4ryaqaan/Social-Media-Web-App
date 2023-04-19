@@ -2,6 +2,7 @@ import Nav from '../Nav/Nav';
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from 'react-router-dom';
 import Axios from "axios";
+import jwt_decode from 'jwt-decode'
 
 import styles from './styles.module.css';
 
@@ -14,6 +15,10 @@ const Update = () => {
         password: '',
     })
 
+    const token = localStorage.getItem('token');
+    const decodedToken = jwt_decode(token);
+    const userId = decodedToken._id;
+
     const [error, setError] = useState('')
     const navigate = useNavigate();
 
@@ -23,27 +28,34 @@ const Update = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-
+    
         try {
-            const url= 'http://localhost:8080/api/user/update';          /////////////////////////// PUT INSIDE ENV
-            const {data: res} = await Axios.post(url,data);
-            navigate('/login')
+            const url = `http://localhost:8080/api/user/${userId}`; // replace userId with the ID of the user you want to update
+            const { data: res } = await Axios.put(url, data);
+            navigate('/profile');
             console.log(res.message);
         } catch (error) {
-            if(error.response && 
+            if (
+                error.response &&
                 error.response.status >= 400 &&
-                error.response.status <= 500){
-                    setError(error.response.data.message)
-                }
+                error.response.status <= 500
+            ) {
+                setError(error.response.data.message);
+            }
         }
+    };
+
+
+    function handleCancel(){
+        window.location.replace('/profile')
     }
 
     return (
-    <div className={styles.signup_container}>
-            <div className={styles.signup_form_container}>
+    <div className={styles.update_container}>
+            <div className={styles.update_form_container}>
                 <div className={styles.right}>
                     <form className={styles.form_container} onSubmit={handleSubmit}>
-                        <h1> Create Account </h1>
+                        <h1> Update Account </h1>
                 
                         <input
                             type = 'text'
@@ -87,17 +99,16 @@ const Update = () => {
                             
                         {error && <div className={styles.error_msg}>{error}</div>}
 
-                        <button type='submit' className={styles.green_btn}>
-                            Sign Up
-                        </button>
+                        <div className={styles.update_btns}>
+                            <button type='button' className={styles.cancel_btn} onClick={handleCancel}>
+                                Cancel
+                            </button>
 
-                        <small className={styles.login}> Already have an account? 
-                            <Link to='/login'>
-                                <a type='button' className={styles.login_a}>
-                                Sign in
-                                </a>
-                            </Link>
-                        </small>
+                            <button type='submit' className={styles.update_btn}>
+                                Update
+                            </button>
+                        </div>
+
                     </form>
                 </div>
             </div>

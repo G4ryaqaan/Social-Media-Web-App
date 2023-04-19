@@ -102,6 +102,34 @@ function Profile() {
 
     
 //    <Nav/>
+
+    function handleUpdate(){
+      window.location.replace('/update')
+    }
+
+    const [showConfirm, setShowConfirm] = useState(false);
+    const handleDelete = async (e) => {
+      e.preventDefault();
+
+      if (window.confirm("Are you sure you want to delete?")) {
+  
+      try {
+          const url = `http://localhost:8080/api/user/${userID}`;
+          await axios.delete(url);
+          handleLogout();
+      } catch (error) {
+          if (
+              error.response &&
+              error.response.status >= 400 &&
+              error.response.status <= 500
+          ) {
+              console.log(error.response.data.message);
+          }
+      }
+    }
+  };
+
+    
   return (
     <>
     <Nav/>
@@ -111,9 +139,9 @@ function Profile() {
             <div className={styles.banner_info} onClick={handleDropdown}>
             <div>...</div>
             <div id="dropdown" className={styles.dropdown}>
-              <div>Update</div>
+              <div onClick={handleUpdate}>Update</div>
               <a onClick={handleLogout}>Logout</a>
-              <div>Delete</div>
+              <div onClick={handleDelete}>Delete</div>
             </div>
           </div>
         </div>

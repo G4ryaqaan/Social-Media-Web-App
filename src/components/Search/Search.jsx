@@ -107,7 +107,7 @@ function Search() {
 
                 <div className={styles.searchPost_container}>
                     {!query && postImg.i.map((post, index) => {
-                        if (!post.myFile) return null; // added conditional statement
+                        if (!post.myFile) return null; 
 
                         const decodedImageString = atob(post.myFile.split(',')[1]);
                         const buffer = new ArrayBuffer(decodedImageString.length);

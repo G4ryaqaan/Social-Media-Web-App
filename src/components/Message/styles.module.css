@@ -7,14 +7,23 @@
 }
 
 .messageProfile_container{
+	width: 100%;
+	height: 50px;
+
+	margin-top: 30px;
+	margin-bottom: 50px;
+	font-size: 13px;
+}
+
+.userCredentials{
 	display: flex;
 	position: relative;
 	align-items: center;
 	justify-content: end;
 
-	margin-top: 30px;
-	margin-bottom: 50px;
-	font-size: 13px;
+	float: right;
+
+	width: max-content;
 }
 
 .status{
@@ -37,6 +46,86 @@
 	background: lightgray;
 }
 
+
+
+.searchInput_container{
+	width: 100%;
+	height: 35px;
+
+	margin-bottom: 50px;
+}
+
+.searchInput{
+	width: 100%;
+	height: 100%;
+
+	border-color: lightgray;
+	border-style: solid;
+	border-radius: 10px;
+}
+
+
+.searchProfile_container{
+	width: 100%;
+	max-width: 600px;
+
+	margin: auto;
+	padding-top: 10px;
+}
+
+.searchProfile{
+	display: flex;
+	align-items: center;
+	width: 100%;
+	height: 50px;
+
+	padding-top: 10px;
+	padding-bottom: 20px;
+
+	border-bottom-style: solid;
+	border-color: gray;
+}
+
+.searchProfileIMG{
+	width: 50px;
+	height: 50px;
+
+	float: left;
+	border-radius: 100%;
+	
+	margin-left: 10px;
+	margin-right: 20px;
+
+	background: gray;
+}
+
+.searchProfileData{
+	width: max-content;
+
+	float: left;
+	font-size: 14px;
+	margin-top: 5.5px;
+
+	color: #222;
+}
+
+.searchProfileData p{
+	margin-top: 5px;
+	margin-bottom: 0px;
+}
+
+.newChat{
+	position: absolute;
+	width: max-content;
+	height: max-content;
+
+	float: right;
+	font-size: 30px;
+	font-weight: 300;
+	color: #222;
+
+	right: 20px;
+}
 
 
 
@@ -97,8 +186,7 @@
 	height: 100vh;
 
 	top: 0;
-
-	background: lightgray
+	background: lightgray;
 }
 
 .messageInput_container{
@@ -187,7 +275,6 @@
 	height: 35px;
 	float: right;
 
-
 	background: lightpink;
 }
 
@@ -225,8 +312,8 @@
 	.messageInput_fluid_container{
 		width: calc(100% - (445px)); /*	100% - The contianer width + container margin-left*/ 
 		margin-left: 445px;
-		background: transparent;
 
+		background: transparent;
 	}
 
 	.messageInput_container{
@@ -235,6 +322,33 @@
 
 	.messageInput{
 		bottom: 30px;
+	}
+
+	.noMessageFound{
+		position: relative;
+		width: max-content;
+		height: max-content;
+
+		top: 50%;
+		right: -50%;
+
+		transform: translate(-50%, -50%);
+	}
+
+	.noMessageFoundIcon{
+		width: 75px;
+		height: 75px;
+
+		margin: auto;
+		margin-bottom: 20px;
+		border-radius: 100%;
+		
+		background: transparent;
+	}
+
+	.noMessageFoundText{
+		font-size: 1.4rem;
+		text-align: center;
 	}
 }
   
