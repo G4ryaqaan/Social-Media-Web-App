@@ -43,7 +43,7 @@ const Login = () => {
                         <h1> Log in </h1>
 
                         <input
-                            type = 'email'
+                            type = 'text'
                             placeholder = 'Email'
                             name = 'email'
                             onChange={handleChange}

@@ -146,32 +146,91 @@
 }
 
 
+.showMore_Container{
+    display: flex;
+    align-items: center;
+    width: 70%;
+    height: 100vh;
+
+    margin: auto;
+
+    background: lightcoral;
+}
 
 .showMore_Modal{
+    position: relative;
     width: 95%;
+    max-width: 600px;
     height: auto;
 
     margin: auto;
+    padding: 30px;
+    border-radius: 20px;
+    border-style: solid;
+    border-color: lightgray;
+}
+
+.showMore_Header{
+    display: flex;
+    width: 100%;
+    height: max-content;
+}
+
+.showMore_Header h2{
+    width: 100%;
+}
+
+.showMore_Header button{
+    width: 80px;
+    height: 35px;
+
+    margin-top: 15px;
+    border-radius: 12.5px;
+}
+
+.showMore_Profile{
+    width: 75px;
+    height: 75px;
+
+    border-radius: 100%;
+    margin: 10px auto;
+    margin-bottom: 40px;
 
     background: lightgray;
 }
 
-.showMore_Header{
+.showMore_Modal table{
+    margin: auto;
+}
+
+.showMore_Modal table tbody tr td{
+    position: relative;
+    margin-left: -20px;
+}
+
+.showMore_btns{
     width: 100%;
-    height: max-content;
+
+    margin: auto;
 
     background: #bbb;
 }
 
-.showMore_Header h2{
-    float: left;
-}
-
-.activePagination{
+.showMore_btns button{
+    position: relative;
+    width: 70px;
+    margin: 0px 30px;
+    margin: auto;
     
+    background: cornflowerblue;
+}
+
+.showMore_btns{
+
 }
 
 
+ 
 @media only screen and (min-width: 520px) {
     .TableCol3{
         display: inline-table;
@@ -181,6 +240,17 @@
 
 @media only screen and (min-width: 768px) {
 	.container{
+		width: calc(100% - 125px);
+		margin-left: 125px;
+		border-right-style: solid;
+		background: transparent;
+
+		margin-top: -30px;
+		padding-top: 30px;
+		padding-right: 20px;
+	}
+
+    .showMore_Container{
 		width: calc(100% - 125px);
 		margin-left: 125px;
 		border-right-style: solid;

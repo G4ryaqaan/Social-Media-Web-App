@@ -7,7 +7,7 @@ const Signup = () => {
     const [data, setData] = useState({
         firstname: '',
         lastname: '',
-        email: '',
+        userId: '',
         password: '',/////////////////////
     })
 
@@ -22,10 +22,10 @@ const Signup = () => {
         e.preventDefault();
 
         try {
-            const url= 'http://localhost:8080/api/user';          /////////////////////////// PUT INSIDE ENV
+            const url= 'http://localhost:8080/api/staff';          /////////////////////////// PUT INSIDE ENV email
             const {data: res} = await axios.post(url,data);
-            navigate('/staff')
             console.log(res.message);
+            navigate('/staff/login')
         } catch (error) {
             if(error.response && 
                 error.response.status >= 400 &&
@@ -64,11 +64,11 @@ const Signup = () => {
                             />
                  
                         <input
-                            type = 'email'
-                            placeholder = 'Email'
-                            name = 'email'
+                            type = 'text'
+                            placeholder = 'userId'
+                            name = 'userId'
                             onChange={handleChange}
-                            value = {data.email}
+                            value = {data.userId}
                             required
                             className={styles.input}
                             />
@@ -99,28 +99,3 @@ const Signup = () => {
 };
 
 export default Signup;
-
-
-/**
- * 
- *              
-                        <input
-                            type = 'date'
-                            placeholder = 'DOB'
-                            name = 'dob'
-                            onChange={handleChange}
-                            value = {data.dob}
-                            required
-                            className={styles.input}
-                            />
-                        
-                        <input
-                            type = 'text'
-                            placeholder = 'Username'
-                            name = 'username'
-                            onChange={handleChange}
-                            value = {data.username}
-                            required
-                            className={styles.input}
-                            />
- */

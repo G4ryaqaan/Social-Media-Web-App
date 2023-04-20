@@ -6,9 +6,13 @@ import Nav from '../Nav/Nav';
 import jwt_decode from 'jwt-decode';
 import { Navigate } from 'react-router-dom';
 
+import { useNavigate } from 'react-router-dom';
+
+
 
 function Upload() {
     const [postImg, setPostImg] = useState({ myFile : ""});
+    const navigate = useNavigate();
 
     const createPost = async (newImage, accessibility, description) => {
       try {
@@ -34,7 +38,7 @@ function Upload() {
       try {
         await createPost(postImg, accessibility, description);
         console.log('uploaded');
-        <Navigate to="/login"/>
+        navigate('/')
       } catch (error) {
         console.log(error);
       }

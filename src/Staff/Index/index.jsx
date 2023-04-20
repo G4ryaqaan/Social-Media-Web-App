@@ -46,12 +46,37 @@ function Staff() {
     setIsModalVisible(false);
   }
 
+
+  const handleDelete = async (e) => {
+      e.preventDefault();
+
+      if (window.confirm("Are you sure you want to delete?")) {
+
+      try {
+          const url = `http://localhost:8080/api/user/${usersData.users[selectedUser]['_id']}`;
+          await axios.delete(url);
+      } catch (error) {
+          if (
+              error.response &&
+              error.response.status >= 400 &&
+              error.response.status <= 500
+          ) {
+              console.log(error.response.data.message);
+          }
+      }
+    }
+  }
+
+  function handleUpdate(){
+    window.location.replace('/staff/update/user')
+  }
+
   return (
     <>
+         <Navbar />
 
       {!isModalVisible && 
           <>
-            <Navbar />
             <div className={styles.container}>
               <div className={styles.IndexHeader}>
                 <h1>Users View</h1>
@@ -129,39 +154,53 @@ function Staff() {
 
 
       {isModalVisible &&
-        <div className={styles.showMore_Modal}>
-          <div className={styles.showMore_Header}>
-            <h2> User </h2>
-            <button onClick={handleCloseButtonClick}>Close</button>
+        <div className={styles.showMore_Container}>
+          <div className={styles.showMore_Modal}>
+            <div className={styles.showMore_Header}>
+              <h2> User </h2>
+              <button onClick={handleCloseButtonClick}>Close</button>
+            </div>
+
+            <div className={styles.showMore_Header}>
+              <div className={styles.showMore_Profile}></div>
+            </div>
+
+
+
+            <table>
+              <tbody>
+                <tr>
+                  <td className={styles.showMore_type}>Username:</td>
+                  <td>{selectedUser !== null && usersData.users[selectedUser]['firstname']} </td>
+                </tr>
+                <tr>
+                  <td className={styles.showMore_type}>Firstname:</td>
+                  <td>
+                    {selectedUser !== null && usersData.users[selectedUser]['firstname']} {selectedUser !== null && usersData.users[selectedUser]['lastname']}
+                  </td>
+                </tr>
+                <tr>
+                  <td>DOB:</td>
+                  <td>23/12/2002</td>
+                </tr>
+                <tr>
+                  <td>Email:</td>
+                  <td>{selectedUser !== null && usersData.users[selectedUser]['email']} </td>
+                </tr>
+                <tr>
+                  <td>Bio:</td>
+                  <td>{selectedUser !== null && usersData.users[selectedUser]['bio']}bknjbjhbhjsb hksb hjsdb </td>
+                </tr>
+              </tbody>
+            </table>
+
+
+            <div className={styles.showMore_btns}>
+              <button onClick={handleDelete}>Delete</button>
+              <button onClick={handleUpdate}>Update</button>
+            </div>
+
           </div>
-
-          <table>
-            <tbody>
-              <tr>
-                <td>Username:</td>
-                <td>{selectedUser !== null && usersData.users[selectedUser]['firstname']} </td>
-              </tr>
-              <tr>
-                <td>Firstname:</td>
-                <td>
-                  {selectedUser !== null && usersData.users[selectedUser]['firstname']} {selectedUser !== null && usersData.users[selectedUser]['lastname']}
-                </td>
-              </tr>
-              <tr>
-                <td>DOB:</td>
-                <td>23/12/2002</td>
-              </tr>
-              <tr>
-                <td>Email:</td>
-                <td>{selectedUser !== null && usersData.users[selectedUser]['email']} </td>
-              </tr>
-              <tr>
-                <td>Bio:</td>
-                <td>{selectedUser !== null && usersData.users[selectedUser]['bio']}bknjbjhbhjsb hksb hjsdb </td>
-              </tr>
-            </tbody>
-          </table>
-
         </div>
       }
     </>

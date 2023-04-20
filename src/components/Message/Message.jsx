@@ -95,7 +95,6 @@ const conversations = Array.from(uniquePairs).map((pair) => {
     }
   }
   
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     const sender = userId
@@ -124,9 +123,44 @@ const conversations = Array.from(uniquePairs).map((pair) => {
       if (query.length === 0 || query.length > 2) fetchData();
     }, [query]);
 
+  const [indexOfUser, setIndexOfUser] = useState(0);
+  const [imageUrl, setImageUrl] = useState('');
+  useEffect(() => {
+    for(let i = 0; i < userData.users.length; i++){
+      if(userData.users[i]['_id'] === userId){
+        setIndexOfUser(i)
+        break
+      }
+    }
 
+    if (indexOfUser && userData.users) {
+      const decodedImageString = atob(userData.users[indexOfUser]['profilePic'].split(',')[1]);
+      const buffer = new ArrayBuffer(decodedImageString.length);
+      const view = new Uint8Array(buffer);
+      for (let i = 0; i < decodedImageString.length; i++) {
+        view[i] = decodedImageString.charCodeAt(i);
+      }
+      const blob = new Blob([view], { type: 'image/png' }); 
+      const imageUrl = URL.createObjectURL(blob);
+      setImageUrl(imageUrl);
+    }
+  },[userData])
 
-      //console.log(userData.users[0]['_id'])
+  
+
+  function decodeBase64(index){
+    const decodedImageString = atob(userData.users[index]['profilePic'].split(',')[1]);
+    const buffer = new ArrayBuffer(decodedImageString.length);
+    const view = new Uint8Array(buffer);
+    for (let i = 0; i < decodedImageString.length; i++) {
+      view[i] = decodedImageString.charCodeAt(i);
+    }
+    const blob = new Blob([view], { type: 'image/png' }); 
+    const imageUrl = URL.createObjectURL(blob);
+  
+    return imageUrl;
+  }
+
   return (
     <>
     { (!showMessage || window.innerWidth > 768) && <Nav/> 
@@ -136,7 +170,7 @@ const conversations = Array.from(uniquePairs).map((pair) => {
           <div className={styles.userCredentials}>
             <small> Online </small>
             <div className={styles.status}></div>
-            <div className={styles.messageProfile}></div>
+            <div className={styles.messageProfile}><img className={styles.post_img} src={imageUrl}/></div>
           </div>
         </div>
 
@@ -172,17 +206,22 @@ const conversations = Array.from(uniquePairs).map((pair) => {
         )}})}
         
 
-        {!query && Array.from(unique).map((user) => {
+        {!query && Array.from(unique).map((user, index) => {
           const [senderId, recipientId] = user.split(',');
           const sender = userData.users.find((user) => user._id === senderId);
           const recipient = userData.users.find((user) => user._id === recipientId);
           const senderFirstname = sender ? sender.firstname : '';
           const senderLastname = sender ? sender.lastname : '';
+          
+          let urlss = ''
+          if(indexOfUser && userData.users){
+             urlss = decodeBase64(index);
+          }
 
           return (
             <div className={styles.message_container} onClick={() => handleMessageBoxClick(senderId, userId, recipientId)}>
               <div className={styles.message}>
-                <div className={styles.recieverProfile}></div>
+                <div className={styles.recieverProfile}>{indexOfUser && userData.users && <img className={styles.post_img} src={urlss}/>}</div>
 
                 <div className={styles.recieverData}>
                   <strong className={styles.name}>

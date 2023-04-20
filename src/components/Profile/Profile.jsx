@@ -129,6 +129,31 @@ function Profile() {
     }
   };
 
+  const [indexOfUser, setIndexOfUser] = useState(0);
+  const [imageUrl, setImageUrl] = useState('');
+  useEffect(() => {
+  if (userData && userData.users && userData.users.length > 0) {
+      for(let i = 0; i < userData.users.length; i++){
+        if(userData.users[i]['_id'] === userID){
+          setIndexOfUser(i)
+          break
+        }
+      }
+
+      if (indexOfUser && userData.users) {
+        const decodedImageString = atob(userData.users[indexOfUser]['profilePic'].split(',')[1]);
+        const buffer = new ArrayBuffer(decodedImageString.length);
+        const view = new Uint8Array(buffer);
+        for (let i = 0; i < decodedImageString.length; i++) {
+          view[i] = decodedImageString.charCodeAt(i);
+        }
+        const blob = new Blob([view], { type: 'image/png' }); 
+        const imageUrl = URL.createObjectURL(blob);
+        setImageUrl(imageUrl);
+      }
+
+  }
+},[])
     
   return (
     <>
@@ -137,7 +162,12 @@ function Profile() {
     <div className={styles.profile_container}>
         <div className={styles.banner}>
             <div className={styles.banner_info} onClick={handleDropdown}>
-            <div>...</div>
+            <a href='/profile'>
+                    <svg className={styles.navLink} width="40" height="40" viewBox="0 0 22 27" fill="none">
+                        <path d="M11.6307 11.9375C11.4865 11.9252 11.3135 11.9252 11.155 11.9375C7.72431 11.8389 5 9.43433 5 6.47492C5 3.45385 7.85404 1 11.4 1C14.9315 1 17.8 3.45385 17.8 6.47492C17.7856 9.43433 15.0613 11.8389 11.6307 11.9375Z" stroke="#292D32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M3.66128 18.1173C0.112905 19.8787 0.112905 22.7491 3.66128 24.4996C7.69353 26.5001 14.3065 26.5001 18.3387 24.4996C21.8871 22.7382 21.8871 19.8678 18.3387 18.1173C14.3211 16.1276 7.7082 16.1276 3.66128 18.1173Z" stroke="#292D32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
             <div id="dropdown" className={styles.dropdown}>
               <div onClick={handleUpdate}>Update</div>
               <a onClick={handleLogout}>Logout</a>
@@ -147,7 +177,9 @@ function Profile() {
         </div>
 
         <div className={styles.profile_details}>
-            <div className={styles.profile}></div>
+            <div className={styles.profile}>
+              {userData && <img className={styles.home_profileImg} src={imageUrl}/>}
+            </div>
             <h2> {userFirstName} {userLastName}</h2>
             <p>@{username}</p>
             <p>{userbio}</p>
@@ -192,14 +224,6 @@ function Profile() {
               <p className={styles.post_text}>
                 {post.description}
               </p>
-
-              <div className={styles.post_data}>
-                <div className={styles.post_likes}>
-                  <div className={styles.heart}></div>
-                  <p>321</p>
-                </div>
-                <div className={styles.post_more}></div>
-              </div>
             </div>
           );
           })}

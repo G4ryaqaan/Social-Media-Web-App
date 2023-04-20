@@ -82,7 +82,14 @@
 	margin-left: 10px;
 	margin-right: 20px;
 
+	overflow: hidden;
+
 	background: gray;
+}
+
+.searchProfileIMG img{
+	width: 100%;
+	height: 100%;
 }
 
 .searchProfileData{
