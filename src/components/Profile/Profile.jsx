@@ -129,11 +129,11 @@ function Profile() {
     }
   };
 
-  const [indexOfUser, setIndexOfUser] = useState(0);
+  const [indexOfUser, setIndexOfUser] = useState(0); 
   const [imageUrl, setImageUrl] = useState('');
+  
   useEffect(() => {
-  if (userData && userData.users && userData.users.length > 0) {
-      for(let i = 0; i < userData.users.length; i++){
+      for(let i = 0; userData.users && i < userData.users.length; i++){
         if(userData.users[i]['_id'] === userID){
           setIndexOfUser(i)
           break
@@ -150,10 +150,16 @@ function Profile() {
         const blob = new Blob([view], { type: 'image/png' }); 
         const imageUrl = URL.createObjectURL(blob);
         setImageUrl(imageUrl);
-      }
-
-  }
+      } 
 },[])
+
+  const [following, setFollowing] = useState(0);
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      setFollowing(1);
+    }, 10000);
+    return () => clearTimeout(timeoutId);
+  }, []);
     
   return (
     <>
@@ -192,12 +198,12 @@ function Profile() {
             </div>
 
             <div className={styles.stat}>
-                <h3> 17 </h3>
+                <h3> 0 </h3>
                 <p> Followers </p>
             </div>
 
             <div className={styles.stat}>
-                <h3> 264 </h3>
+                <h3> {following} </h3>
                 <p> Following </p>
             </div>
         </div>

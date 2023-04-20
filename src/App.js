@@ -83,11 +83,11 @@ function App() {
 
 
       <Route path='/staff/login' exact element={<StaffLogin/>} />
-      <Route path='/staff' exact element={<Navigate replace to="/staff/login"/>}/>
       {staff && <Route path='/staff' exact element={<StaffIndex/>} />}
       {staff && <Route path='/staff/create/user' exact element={<StaffSignup/>} />}
       {staff && <Route path='/staff/update/user' exact element={<StaffUserUpdate/>} />}
       {staff && <Route path='/staff/posts' exact element={<StaffUserPosts/>} />}
+      <Route path='/staff' exact element={<Navigate replace to="/staff/login"/>}/>
 
 
       <Route path='/staff/a' exact element={<StaffSignup/>} /> 

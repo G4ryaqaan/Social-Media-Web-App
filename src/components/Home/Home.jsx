@@ -82,6 +82,8 @@ function Home() {
         </a>
   
         {userData && data.i && data.i.map(post => {
+          if(post.verified == true){
+          
           if (!post.myFile) return null; // added conditional statement
   
           const decodedImageString = atob(post.myFile.split(',')[1]);
@@ -148,7 +150,7 @@ function Home() {
               </div>
             </div>
           );
-        })}
+          }})}
       </div>
       </>
     );
